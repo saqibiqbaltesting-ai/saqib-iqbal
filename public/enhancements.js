@@ -274,7 +274,14 @@
     btn.innerHTML = '&#128100;';
     btn.addEventListener('click', openDash);
     document.body.appendChild(btn);
-    setInterval(function () { btn.style.display = token() ? 'flex' : 'none'; }, 900);
+    /* v92: 900ms poll -> bounded. Dashboard button ki visibility sirf login state par depend
+       karti hai; 20 second tak check karo (token late set hota hai), phir band. */
+    var _dashTries = 0;
+    var _dashTimer = setInterval(function () {
+      _dashTries++;
+      btn.style.display = token() ? 'flex' : 'none';
+      if (token() || _dashTries > 22) clearInterval(_dashTimer); /* token mil gaya ya ~20s */
+    }, 900);
 
     function openDash() {
       var old = q('#sq-dash-ov');
@@ -487,7 +494,13 @@
       if (sub) {
         var applySub = function () { qa('.hero-sub').forEach(function (el) { if (el.textContent !== sub) el.textContent = sub; }); };
         applySub();
-        setInterval(applySub, 3000);
+        /* v92: 3s poll -> bounded 30s. Subscription badge ek dafa set hona chahiye. */
+        var _subTries = 0;
+        var _subTimer = setInterval(function () {
+          _subTries++;
+          applySub();
+          if (_subTries > 10) clearInterval(_subTimer);
+        }, 3000);
       }
     }).catch(function () {});
   } catch (e) {}
@@ -969,39 +982,56 @@
       }
     } catch(e) {}
   }
-  setInterval(sweep, 600);
+  /* v92: 600ms ka permanent sweep (querySelectorAll + DOM moves) -> sirf tab jab social rows
+     waqai badle. Pehle yeh har 600ms poore page ko scan karta rehta tha. */
   sweep();
+  try {
+    var _sweepRaf = 0;
+    var _sweepQueue = function () { if (!_sweepRaf) _sweepRaf = requestAnimationFrame(function () { _sweepRaf = 0; sweep(); }); };
+    new MutationObserver(_sweepQueue).observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('sq:sections-changed', _sweepQueue);
+  } catch (e) {}
 })();
 
 /* ---- 17. keep 09-Contact as the VERY last section (right after Growth Hub) ---- */
 (function contactLast(){
   if (window.__sqContactLast) return; window.__sqContactLast = true;
+  /* v92: 800ms poll -> bounded. Contact section ko aakhri jagah rakhna hai, lekin hamesha
+     nahi — pehle 30 second tak try karo (sections late add hote hain), phir band. */
+  var _clTries = 0;
   var t = setInterval(function(){
+    _clTries++;
     try {
       var c = document.getElementById('contact');
-      if (!c || !c.parentNode) return;
-      var p = c.parentNode;
-      var g = document.getElementById('growth-hub');
-      if (p.lastElementChild !== c) p.appendChild(c);
-      if (g && g !== c && g.nextSibling !== c) p.insertBefore(g, c);
+      if (c && c.parentNode) {
+        var p = c.parentNode;
+        var g = document.getElementById('growth-hub');
+        if (p.lastElementChild !== c) p.appendChild(c);
+        if (g && g !== c && g.nextSibling !== c) p.insertBefore(g, c);
+      }
     } catch(e) {}
+    if (_clTries > 37) clearInterval(t); /* ~30s: sections settle ho jate hain */
   }, 800);
 })();
 
 /* ---- 18. Welcome/Logout row + footer line move to the very bottom of Contact ---- */
 (function contactBits(){
   if (window.__sqContactBits) return; window.__sqContactBits = true;
+  /* v92: 800ms poll -> bounded 30s (sections late add hote hain, phir settle). */
+  var _cbTries = 0;
   var t = setInterval(function(){
+    _cbTries++;
     try {
       var c = document.getElementById('contact');
-      if (!c) return;
-      var w = c.querySelector('.logout-row');
-      var f = c.querySelector('.footer-note');
-      if (!w && !f) return;
-      if (w) c.appendChild(w);
-      if (f) c.appendChild(f);
-      if (w && f && w.nextElementSibling !== f) c.insertBefore(f, w);
+      if (c) {
+        var w = c.querySelector('.logout-row');
+        var f = c.querySelector('.footer-note');
+        if (w) c.appendChild(w);
+        if (f) c.appendChild(f);
+        if (w && f && w.nextElementSibling !== f) c.insertBefore(f, w);
+      }
     } catch(e) {}
+    if (_cbTries > 37) clearInterval(t); /* ~30s */
   }, 800);
 })();
 
@@ -1855,10 +1885,12 @@
   }
 
   var timeTimer = null;
+  /* v92: 700ms interval hamesha chalta rehta tha chahe music band ho — ab sirf bajne ke doran
+     chalta hai aur pause/stop par khud band ho jata hai. */
   function tickTime() {
     if (timeTimer) return;
     timeTimer = setInterval(function () {
-      if (!playerReady || !playing) { return; }
+      if (!playerReady || !playing) { clearInterval(timeTimer); timeTimer = null; return; }
       try {
         var d = player.getDuration(), c = player.getCurrentTime();
         if (d > 0 && isFinite(c) && c >= 0) {
@@ -2633,10 +2665,15 @@
 (function () {
   'use strict';
   var FABS = ['sq-dock-btn', 'sq-hub-btn', 'sq-top-btn'];
-  setInterval(function () {
+  /* v92: yeh 350ms ka poll poori site ka layout har teesray second recompute karwata tha —
+     phone par yahi "slow" ka bara hissa tha. Ab sirf tab chalta hai jab waqai kuch badle:
+     chat panel khule/band ho, ya DOM me section add/remove ho (MutationObserver). */
+  var _fabRaf = 0;
+  function sqSyncFabs() {
+    _fabRaf = 0;
     var panel = document.getElementById('sq-chat-panel');
     var open = false;
-    try { open = !!(panel && window.getComputedStyle(panel).display !== 'none'); } catch (e) {}
+    try { open = !!(panel && panel.style.display !== 'none' && panel.offsetParent !== null); } catch (e) {}
     FABS.forEach(function (id) {
       var b = document.getElementById(id);
       if (!b) return;
@@ -2647,7 +2684,15 @@
         b.style.display = open ? 'none' : '';
       }
     });
-  }, 350);
+  }
+  function sqQueueFabs() { if (!_fabRaf) _fabRaf = requestAnimationFrame(sqSyncFabs); }
+  try {
+    var _fabObs = new MutationObserver(sqQueueFabs);
+    _fabObs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+  } catch (e) {}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sqQueueFabs);
+  else sqQueueFabs();
+  window.addEventListener('sq:chat-toggle', sqQueueFabs);
 })();
 
 /* ===== Kit: "App download" button — har page par, bottom-left (overlap-free) ===== */
@@ -3169,13 +3214,22 @@
   if (window.__sqGateHide) return;
   window.__sqGateHide = true;
   var last = null;
-  setInterval(function () {
+  /* v92: 500ms poll -> DOM change par. Do getElementById har aadhe second, band. */
+  var _modeRaf = 0;
+  function sqSyncModeBtns() {
+    _modeRaf = 0;
     var gate = !document.getElementById('bio') && !document.getElementById('achievements');
     ['sq-app-btn', 'sq-mode-btn'].forEach(function (id) {
       var e = document.getElementById(id);
       if (e) e.style.display = gate ? 'none' : '';
     });
-  }, 500);
+  }
+  function sqQueueModeBtns() { if (!_modeRaf) _modeRaf = requestAnimationFrame(sqSyncModeBtns); }
+  try {
+    new MutationObserver(sqQueueModeBtns).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sqQueueModeBtns);
+  else sqQueueModeBtns();
 })();
 
 /* ===== Kit: Saqib World phase-2 — Open When, Gift Boxes, Roulette, Scratch, Raat/Subah, Secret Vault ===== */
@@ -4475,9 +4529,13 @@
     return true;
   }
   var applied = false;
-  setInterval(function () {
+  /* v92: 1.2s poll -> bounded 24s. Cursor button ek dafa inject hona hai. */
+  var _curTries = 0;
+  var _curTimer = setInterval(function () {
+    _curTries++;
     var ok = injectBtn();
     if (!applied && ok) { applied = true; apply(lsG('sq-cursor') || 'normal'); }
+    if ((applied && ok) || _curTries > 20) clearInterval(_curTimer);
   }, 1200);
 })();
 
@@ -4621,14 +4679,21 @@
       return true;
     }
     if (document.body) mk(); else document.addEventListener('DOMContentLoaded', mk);
-    setInterval(function () {
+    /* v92: 400ms poll -> event-driven (MutationObserver). */
+    var _dlRaf = 0;
+    function sqSyncDockLeft() {
+      _dlRaf = 0;
       var panel = document.getElementById('sq-chat-panel');
       var open = false;
-      try { open = !!(panel && window.getComputedStyle(panel).display !== 'none'); } catch (e) {}
+      try { open = !!(panel && panel.style.display !== 'none' && panel.offsetParent !== null); } catch (e) {}
       var b = document.getElementById('sq-dock-left-btn');
       if (b) b.style.display = open ? 'none' : '';
       if (open) document.body.classList.remove('sq-dock-left-open');
-    }, 400);
+    }
+    function sqQueueDockLeft() { if (!_dlRaf) _dlRaf = requestAnimationFrame(sqSyncDockLeft); }
+    try { new MutationObserver(sqQueueDockLeft).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] }); } catch (e) {}
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sqQueueDockLeft);
+    else sqQueueDockLeft();
   })();
 
   /* ---------- 2) three dots — categories menu (cursor icon ke pehle) ---------- */
@@ -4943,14 +5008,19 @@
     }
     var shown = false;
     var wasIn = !!getTok();
-    setInterval(function () {
+    /* v92: 600ms poll -> bounded 30s. Welcome card sirf login ke foran baad dikhana hai. */
+    var _wlTries = 0;
+    var _wlTimer = setInterval(function () {
+      _wlTries++;
       var t = getTok();
       if (t && !wasIn && !shown) {
         wasIn = true;
-        try { if (sessionStorage.getItem('sq-welcomed') === '1') return; } catch (e) {}
+        try { if (sessionStorage.getItem('sq-welcomed') === '1') { clearInterval(_wlTimer); return; } } catch (e) {}
         try { sessionStorage.setItem('sq-welcomed', '1'); } catch (e) {}
         show();
+        clearInterval(_wlTimer);
       } else if (!t) { wasIn = false; }
+      if (_wlTries > 50) clearInterval(_wlTimer); /* ~30s */
     }, 600);
     function show() {
       if (document.getElementById('sq-welcome')) return;
@@ -4992,14 +5062,19 @@
      aur chat khulne par dock-open widgets (jo chat panel ke upar float kar rahe the) inline chhupate hain. */
   (function () {
     var IDS = ['sq-dock-btn', 'sq-chat-btn', 'sq-hub-btn', 'sq-fab', 'sq-anim-toggle', 'sq-dash-btn', 'sq-top-btn', 'sq-bottom-btn', 'sq-dock-left-btn', 'sq-dots-btn', 'sq-pk-clock', 'sq-refresh-btn'];
-    setInterval(function () {
+    /* v92: 400ms ka permanent poll hata diya — yeh har second do dafa getComputedStyle + 12
+       getElementById + classList.toggle chalata tha, sirf yeh dekhne ke liye ke kuch badla bhi
+       hai ya nahi. Ab MutationObserver par chalta hai: sirf jab gate/chat panel waqai badle. */
+    var _gateRaf = 0;
+    function sqSyncGate() {
+      _gateRaf = 0;
       var b = document.body;
       if (!b) return;
       var gate = false, open = false;
       try { gate = !!(document.querySelector('.gate-overlay') || document.querySelector('.gate-card')); } catch (e) {}
       try {
         var p = document.getElementById('sq-chat-panel');
-        open = !!(p && window.getComputedStyle(p).display !== 'none');
+        open = !!(p && p.style.display !== 'none' && p.offsetParent !== null);
       } catch (e) {}
       try {
         b.classList.toggle('sq-on-gate', gate);
@@ -5018,7 +5093,14 @@
           if (el2 && el2.style.display === 'none') el2.style.display = '';
         }
       }
-    }, 400);
+    }
+    function sqQueueGate() { if (!_gateRaf) _gateRaf = requestAnimationFrame(sqSyncGate); }
+    try {
+      var _gateObs = new MutationObserver(sqQueueGate);
+      _gateObs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+    } catch (e) {}
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sqQueueGate);
+    else sqQueueGate();
   })();
 })();
 
@@ -5033,7 +5115,9 @@
       localStorage.setItem('sq-font-migrated', '1');
     }
   } catch (e) {}
-  setInterval(function () {
+  /* v92: 500ms ka poll -> sirf ek dafa apply + storage change par. Pehle yeh har aadhe second
+     localStorage parhta tha aur body ki fontFamily check karta tha — har page par, hamesha. */
+  function sqApplyFont() {
     try {
       var f2 = localStorage.getItem('portfolio-font');
       var b = document.body;
@@ -5041,7 +5125,11 @@
       var cur = b.style.fontFamily;
       if (cur && cur.indexOf('Pacifico') < 0) b.style.fontFamily = '"Pacifico", cursive';
     } catch (e) {}
-  }, 500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sqApplyFont);
+  else sqApplyFont();
+  window.addEventListener('storage', function (e) { if (!e.key || e.key === 'portfolio-font') sqApplyFont(); });
+  window.addEventListener('sq:font-change', sqApplyFont);
 })();
 
 /* ===== v63: right column gap khatam — visible buttons ka cascade restack ===== */
@@ -5050,7 +5138,10 @@
     if (window.__sqRestack) return; window.__sqRestack = true;
     var ORDER = ['sq-dock-btn', 'sq-hub-btn', 'sq-top-btn', 'sq-bottom-btn'];
     var SLOTS = [18, 74, 132, 184];
-    setInterval(function () {
+    /* v92: 400ms ka poll -> event-driven. getComputedStyle har button par, har 400ms — band. */
+    var _restackRaf = 0;
+    function sqRestack() {
+      _restackRaf = 0;
       try {
         var i = 0;
         ORDER.forEach(function (id) {
@@ -5065,7 +5156,14 @@
           if (vis && i < SLOTS.length) { el.style.setProperty('bottom', SLOTS[i] + 'px', 'important'); i++; }
         });
       } catch (e) {}
-    }, 400);
+    }
+    function sqQueueRestack() { if (!_restackRaf) _restackRaf = requestAnimationFrame(sqRestack); }
+    try {
+      var _restackObs = new MutationObserver(sqQueueRestack);
+      _restackObs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+    } catch (e) {}
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sqQueueRestack);
+    else sqQueueRestack();
   } catch (e) {}
 })();
 
@@ -5335,7 +5433,13 @@
       }
       if (!panel) panel = document.getElementById('sq-dps-panel');
     }
-    setInterval(function () { try { ensureSection(); } catch (e) {} }, 1200);
+    /* v92: 1.2s poll -> bounded 24s. Section inject hone ke baad isay chalta rehna zaroori nahi. */
+    var _esTries = 0;
+    var _esTimer = setInterval(function () {
+      _esTries++;
+      try { ensureSection(); } catch (e) {}
+      if (_esTries > 20) clearInterval(_esTimer);
+    }, 1200);
   } catch (e) {}
 })();
 
