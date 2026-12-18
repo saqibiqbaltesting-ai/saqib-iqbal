@@ -166,11 +166,25 @@
     } catch (e) {}
   }
 
+  /* the legacy theme module calls applyTheme('midnight') on boot, which strips
+     .theme-light and throws away the saved light/dark choice — put it back */
+  function enforceTheme() {
+    var want = null;
+    try { want = localStorage.getItem("portfolio-theme"); } catch (e) {}
+    if (want !== "light" && want !== "dark") return;
+    root.classList.toggle("theme-light", want === "light");
+  }
+
   function boot() {
     applyStyle(getStyle());
     buildUI();
     watchTheme();
     watchFontPicker();
+    enforceTheme();
+    setTimeout(enforceTheme, 0);
+    setTimeout(enforceTheme, 400);
+    setTimeout(enforceTheme, 1200);
+    window.addEventListener("load", enforceTheme);
   }
 
   if (document.readyState === "loading") {
