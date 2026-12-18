@@ -35,7 +35,12 @@
   function setMode(light) {
     if (isLight() === light) return;
     var btn = document.querySelector(".theme-toggle");
-    if (btn) { btn.click(); return; }
+    if (btn) {
+      btn.click();
+      /* the synthetic click bubbles to document and would close the panel */
+      if (panel) panel.style.display = "block";
+      return;
+    }
     // fallback: flip the class + stored value directly
     root.classList.toggle("theme-light", light);
     try { localStorage.setItem("portfolio-theme", light ? "light" : "dark"); } catch (e) {}
