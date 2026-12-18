@@ -28,3 +28,4 @@ html{background:var(--bg,#070509)}
 body{background:var(--bg,#070509) radial-gradient(70% 45% at 80% -5%,rgba(233,123,156,.16),transparent 70%),radial-gradient(50% 35% at 0% 30%,rgba(217,169,78,.08),transparent 70%),radial-gradient(45% 30% at 90% 75%,rgba(233,123,156,.08),transparent 70%);background-attachment:fixed}
 .page{background:transparent}
 .font-classic{--serif: 'Pacifico', Georgia, serif}
+html{overflow-x:clip}
