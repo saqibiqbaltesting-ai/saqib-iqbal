@@ -812,7 +812,14 @@ html[data-style] input:focus{
 }
 
 @media (max-width:520px){
-  .sq-style-btn{right:calc(max(12px,env(safe-area-inset-right)) + 132px)}
+  /* the top bar is full on phones — drop the cursor-trail toggle (useless on touch)
+     and give its slot to the style picker so nothing overlaps */
+  html[data-style] body #sq-cursor-btn{display:none!important}
+  .sq-style-btn{
+    right:max(0px,env(safe-area-inset-right));
+    width:32px;height:32px;
+  }
+  .sq-style-btn svg{width:15px;height:15px}
   .sq-style-panel{right:8px;left:8px;width:auto}
 }
 
