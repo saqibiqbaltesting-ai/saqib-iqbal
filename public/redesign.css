@@ -823,7 +823,9 @@ html[data-style] input:focus{
     padding-left:max(16px,env(safe-area-inset-left));
     padding-right:max(16px,env(safe-area-inset-right));
   }
-  html[data-style] .hero{padding-top:clamp(88px,22vw,120px)}
+  /* the legacy bundle forces 22px !important here, which collides with the top bar */
+  html[data-style] body .hero{padding-top:clamp(64px,18vw,96px)!important}
+  html[data-style] .hero-top{padding-top:0}
   html[data-style] .hero-name{font-size:clamp(42px,14vw,64px)}
   html[data-style] .stats{grid-template-columns:1fr 1fr}
   html[data-style] .section{padding-block:clamp(36px,9vw,56px)}
