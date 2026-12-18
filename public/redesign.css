@@ -204,9 +204,10 @@ html[data-style] body::after{
   opacity:.5;
 }
 
-/* decorative layers from the old design — keep only where they fit */
+/* decorative layers from the old design — the new ambience comes from body::before */
 html[data-style] .petals{display:none}
-html[data-style] .particles{opacity:.35}
+html[data-style] .particles{display:none}
+html[data-style] #sq-anim-bg{display:none!important}
 
 /* editorial: paper texture + hairline rules */
 html[data-style="editorial"] body::after{
