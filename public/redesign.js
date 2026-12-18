@@ -175,8 +175,20 @@
     root.classList.toggle("theme-light", want === "light");
   }
 
+  /* ---- top scrim: the top-bar controls are individually fixed with a
+     5% translucent fill, so scrolled content used to bleed straight through
+     them. A soft band behind the bar keeps the row readable on every style. */
+  function buildScrim() {
+    if (document.getElementById("sq-top-scrim")) return;
+    var d = document.createElement("div");
+    d.id = "sq-top-scrim";
+    d.setAttribute("aria-hidden", "true");
+    document.body.appendChild(d);
+  }
+
   function boot() {
     applyStyle(getStyle());
+    buildScrim();
     buildUI();
     watchTheme();
     watchFontPicker();

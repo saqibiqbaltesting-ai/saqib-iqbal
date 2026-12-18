@@ -973,3 +973,22 @@ html[data-style] #sq-page-nav a.sq-ghost:hover{
     padding-bottom:212px!important;
   }
 }
+
+/* Top bar scrim — the lang / theme / font / style buttons are individually
+   fixed with a 5% translucent fill, so page content scrolled underneath used
+   to show through them. This band sits above the sections (z 2) and below the
+   controls (z 12+), fading the content out behind the row. */
+html[data-style] #sq-top-scrim{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:70px;
+  z-index:10;
+  pointer-events:none;
+  background:linear-gradient(180deg,
+    var(--rd-bg) 0%,
+    color-mix(in srgb, var(--rd-bg) 88%, transparent) 46%,
+    transparent 100%);
+}
+@media (max-width:520px){
+  html[data-style] #sq-top-scrim{height:62px}
+}
