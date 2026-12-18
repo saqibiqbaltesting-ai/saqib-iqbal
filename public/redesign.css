@@ -169,6 +169,19 @@ html[data-style]{
   --line:var(--rd-line);
   --mono:var(--rd-mono);
 }
+/* :root.theme-light (0,2,0) outranks html[data-style] (0,1,1) — match it */
+html[data-style].theme-light{
+  --bg:var(--rd-bg);
+  --bg-soft:var(--rd-bg2);
+  --ink:var(--rd-ink);
+  --ink-dim:var(--rd-dim);
+  --ink-mute:var(--rd-mute);
+  --accent:var(--rd-accent);
+  --accent-deep:var(--rd-accent2);
+  --gold:var(--rd-accent2);
+  --line:var(--rd-line);
+  --mono:var(--rd-mono);
+}
 
 /* ------------------------------------------------------------- BASE / BG */
 
