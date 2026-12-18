@@ -963,3 +963,13 @@ html[data-style] #sq-page-nav a.sq-ghost:hover{
   border-color:var(--rd-accent)!important;
   color:var(--rd-accent)!important;
 }
+
+/* On narrow screens the cookie pill is lifted to bottom:112px so it clears the
+   floating dock buttons — which lands it exactly on the "Back to home" pill.
+   Reserve the extra room only while the cookie bar is really in the DOM; it
+   removes itself the moment the visitor taps "Theek hai". */
+@media (max-width:620px){
+  html[data-style] body:has(#sq-cookie) #sq-page-nav.sq-nav-tail{
+    padding-bottom:212px!important;
+  }
+}
