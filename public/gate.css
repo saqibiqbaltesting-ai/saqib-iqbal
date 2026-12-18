@@ -1,0 +1,102 @@
+/* ============================================================
+   Passcode Gate — cute, friendly entry screen
+   ============================================================ */
+
+.sq-gate .gate-card.sq-gate-card{
+  gap:14px;
+  padding:40px 28px 26px;
+  border-radius:28px;
+  border:1px solid rgba(233,123,156,.30);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(233,123,156,.14), transparent 60%),
+    linear-gradient(180deg, rgba(18,14,24,.96), rgba(9,8,13,.97));
+  box-shadow:0 34px 90px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+.sq-gate-emoji{
+  width:74px;height:74px;margin:0 auto 2px;
+  display:grid;place-items:center;
+  font-size:38px;line-height:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 26%, rgba(233,123,156,.28), rgba(10,10,14,.6) 70%);
+  border:1px solid rgba(233,123,156,.4);
+  box-shadow:0 0 34px rgba(233,123,156,.28), inset 0 1px 0 rgba(255,255,255,.1);
+  animation:sqWave 2.8s ease-in-out infinite;
+  transform-origin:70% 70%;
+}
+@keyframes sqWave{
+  0%,60%,100%{transform:rotate(0)}
+  68%{transform:rotate(14deg)}
+  76%{transform:rotate(-8deg)}
+  84%{transform:rotate(12deg)}
+  92%{transform:rotate(-4deg)}
+}
+
+.sq-gate-ok .sq-gate-emoji{animation:sqPop .5s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes sqPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+.sq-gate .gate-title{font-size:clamp(30px,8.4vw,42px);letter-spacing:-.01em}
+.sq-gate .gate-title em{font-style:italic}
+.sq-gate .gate-sub{font-size:14px;line-height:1.6;opacity:.78;max-width:34ch;margin:0 auto}
+
+.sq-gate-form{gap:12px;margin-top:6px}
+.sq-gate-pw .sq-gate-input{
+  text-align:center;
+  letter-spacing:.22em;
+  font-size:17px;
+  padding:14px 48px;
+  border-radius:14px;
+  border:1px solid rgba(233,123,156,.28);
+  background:rgba(255,255,255,.045);
+  color:var(--ink,#f7f2e9);
+  transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.sq-gate-input::placeholder{letter-spacing:.06em;font-size:14px;opacity:.5}
+.sq-gate-input:focus{
+  outline:none;
+  border-color:rgba(233,123,156,.75);
+  background:rgba(255,255,255,.07);
+  box-shadow:0 0 0 4px rgba(233,123,156,.14);
+}
+.sq-gate-eye{right:4px;font-size:17px;opacity:.6;transition:opacity .2s ease}
+.sq-gate-eye:hover{opacity:1}
+
+.sq-gate-cta{
+  min-height:50px;border-radius:14px;font-size:15px;font-weight:700;
+  letter-spacing:.02em;
+  background:linear-gradient(100deg,#e97b9c,#d9a94e);
+  box-shadow:0 12px 30px rgba(233,123,156,.32);
+}
+.sq-gate-cta:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 16px 38px rgba(233,123,156,.42)}
+.sq-gate-cta:active:not(:disabled){transform:translateY(0)}
+.sq-gate-cta:disabled{opacity:.85;cursor:progress}
+
+.sq-gate-err{
+  margin:2px 0 0;text-align:center;font-size:13px;line-height:1.5;
+  color:#ff9db0;
+  animation:sqErrIn .25s ease both;
+}
+@keyframes sqErrIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+.sq-gate-shake{animation:sqShake .5s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes sqShake{
+  10%,90%{transform:translateX(-2px)}
+  20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-7px)}
+  40%,60%{transform:translateX(7px)}
+}
+
+.sq-gate-ok .sq-gate-card{
+  border-color:rgba(233,123,156,.6);
+  box-shadow:0 34px 90px rgba(0,0,0,.65), 0 0 60px rgba(233,123,156,.22), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.sq-gate .gate-foot{opacity:.45}
+
+@media (max-width:420px){
+  .sq-gate .gate-card.sq-gate-card{padding:32px 20px 22px;border-radius:24px}
+  .sq-gate-emoji{width:64px;height:64px;font-size:32px}
+  .sq-gate .gate-sub{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sq-gate-emoji,.sq-gate-shake,.sq-gate-err{animation:none}
+}

@@ -2,6 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSyn
 import { join } from "node:path";
 import { loadAll, loadJSON, saveJSON } from "../routes/blob-store.js";
 import * as auth from "../routes/auth.js";
+import * as gate from "../routes/gate.js";
 import * as admin from "../routes/admin.js";
 import * as chat from "../routes/chat.js";
 import * as contact from "../routes/contact.js";
@@ -82,6 +83,7 @@ async function persistData(only?: string[]) {
 
 // POST actions that change nothing — persisting after them is pure latency.
 const READ_ONLY_ACTIONS = new Set(["me", "logout", "chat"]);
+const GATE_ROUTES = new Set(["gate"]);
 
 // Which data file each route actually writes. Persisting ONLY this file after a
 // POST is critical: pushing every file from a possibly-stale /tmp snapshot was
@@ -89,6 +91,7 @@ const READ_ONLY_ACTIONS = new Set(["me", "logout", "chat"]);
 // Unknown/missing route falls back to a full persist (safe default).
 const ROUTE_FILES: Record<string, string[]> = {
   auth: ["portfolio-users.json"],
+  gate: [],
   contact: ["contact-msgs.json"],
   "gallery-lock": ["gallery-lock.json"],
   guestbook: ["guestbook.json"],
@@ -107,7 +110,7 @@ const ROUTE_FILES: Record<string, string[]> = {
 };
 
 const routes: Record<string, { GET?: (req: Request) => Response | Promise<Response>; POST?: (req: Request) => Response | Promise<Response> }> = {
-  auth, admin, chat, contact, "gallery-lock": galleryLock, guestbook,
+  auth, gate, admin, chat, contact, "gallery-lock": galleryLock, guestbook,
   "photo-reactions": photoReactions, qa, quiz, ratings, visitors,
   "visitor-geo": visitorGeo, hearts, "user-shers": userShers,
   "sher-likes": sherLikes, diag,
@@ -127,7 +130,7 @@ async function handle(req: Request): Promise<Response> {
   const idx0 = parts0.indexOf("x");
   const name0 = idx0 >= 0 ? parts0[idx0 + 1] : parts0[1];
   // chat is read-only and high-frequency — never sync or persist around it
-  const SYNC_SKIP = action === "me" || action === "logout" || name0 === "chat";
+  const SYNC_SKIP = action === "me" || action === "logout" || name0 === "chat" || name0 === "gate";
   if (req.method === "POST" && !SYNC_SKIP) {
     // stateless actions need no data — skip the sync so /me stays instant
     // (the frontend boot aborts /me after 2.5s and shows the login gate)
@@ -148,6 +151,8 @@ async function handle(req: Request): Promise<Response> {
     const USERS_ONLY = new Set(["login", "signup", "forgot", "delete-account"]);
     if (name === "admin" && action === "save-settings") {
       await persistData(["site-settings.json"]);
+    } else if (GATE_ROUTES.has(name)) {
+      // stateless — nothing to persist
     } else if (USERS_ONLY.has(action)) {
       await persistData(["portfolio-users.json"]);
     } else if (!READ_ONLY_ACTIONS.has(action) && name !== "chat") {
