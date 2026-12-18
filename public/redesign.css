@@ -847,7 +847,11 @@ html[data-style] input:focus{
   html[data-style] body .hero{padding-top:clamp(64px,18vw,96px)!important}
   html[data-style] .hero-top{padding-top:0}
   html[data-style] .hero-name{font-size:clamp(42px,14vw,64px)}
-  html[data-style] .stats{grid-template-columns:1fr 1fr}
+  /* `1fr` is min-content sized, so a long counter value (1,080/1200) used to
+     push the 2-column grid past the viewport edge on phones. */
+  html[data-style] .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-style] .stat{min-width:0;padding:18px 14px}
+  html[data-style] .stat-num{font-size:clamp(17px,5.1vw,30px);white-space:nowrap}
   html[data-style] .section{padding-block:clamp(36px,9vw,56px)}
 }
 
