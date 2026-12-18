@@ -114,6 +114,9 @@
     if (wrap) { placeNav(wrap); return; }
     wrap = document.createElement('nav');
     wrap.id = 'sq-page-nav';
+    /* On /more this pill is the very last block in the document, so it needs
+       extra bottom room to clear the fixed cookie bar (see redesign.css). */
+    if (PAGE === 'more') wrap.className = 'sq-nav-tail';
     var a = document.createElement('a');
     if (PAGE === 'home') {
       a.href = '/more';

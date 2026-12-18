@@ -933,3 +933,33 @@ html[data-style="glass"] .sq-style-seg button[aria-pressed="true"],
 html[data-style="glass"] .sq-style-opt[aria-pressed="true"]{
   background:linear-gradient(100deg,#4f6ee8,#8b5cf6);
 }
+
+/* ============================================================
+   QA fixes — overlap / spacing
+   ============================================================ */
+
+/* The "Back to home" / "Explore more" page nav sits at the very bottom of the
+   document, exactly where the fixed cookie bar lands. Give it enough bottom
+   room so its pills never slide behind the bar. */
+html[data-style] #sq-page-nav.sq-nav-tail{
+  padding-bottom:96px!important;
+}
+
+/* Page nav pills were still using the legacy pink->gold gradient, which clashed
+   with every redesign palette. Re-point them at the active style tokens. */
+html[data-style] #sq-page-nav a{
+  background:var(--rd-accent)!important;
+  color:#fff!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.28)!important;
+  border:1px solid transparent!important;
+}
+html[data-style] #sq-page-nav a.sq-ghost{
+  background:transparent!important;
+  color:var(--rd-ink)!important;
+  border:1px solid var(--rd-line)!important;
+  box-shadow:none!important;
+}
+html[data-style] #sq-page-nav a.sq-ghost:hover{
+  border-color:var(--rd-accent)!important;
+  color:var(--rd-accent)!important;
+}

@@ -1826,8 +1826,12 @@
 
   function ready() {
     if (player) return;
+    var first = list()[cur] || list()[0] || {};
     player = new YT.Player('sq-music-yt', {
       height: '180', width: '320',
+      // Pass the first track so the embed loads a real video instead of an empty
+      // /embed/ request (which aborted and left a black box until first play).
+      videoId: first.id || '',
       playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
       events: {
         onReady: function () {
