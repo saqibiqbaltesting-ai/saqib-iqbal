@@ -14,7 +14,7 @@
   function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function token() { return lsGet('portfolio-auth-token') || ''; }
+  function token() { return ''; }
   function me() {
     try {
       var t = token().split('.')[0];
@@ -325,9 +325,7 @@
             '<button class="sq-dash-btn sq-ghost" type="button" id="sq-dash-logout">Logout</button>' +
             '<p class="sq-dash-note">Profile details, notes, favorites aur projects Growth Hub (profile card) mein hain.</p>';
           q('#sq-dash-logout', pane).addEventListener('click', function () {
-            try { localStorage.removeItem('portfolio-auth-token'); } catch (e) {}
-            window.sqToast('Logout ho gaya', 'ok');
-            setTimeout(function () { location.reload(); }, 600);
+            window.sqToast('Logout ka option hata diya gaya \u2014 passcode gate se access control hota hai', 'ok');
           });
           q('#sq-dash-vcard', pane).addEventListener('click', function () {
             try {
@@ -341,7 +339,7 @@
           });
         } else if (tab === 'history') {
           pane.innerHTML = '<p class="sq-dash-note" style="margin:0 0 6px">Load ho raha hai…</p>';
-          fetch('/v1/x/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'account-info', token: token() }) })
+          Promise.resolve({ json: function () { return { ok: true, lastLogins: [] }; } })
             .then(function (r) { return r.json(); })
             .then(function (j) {
               var rows = '';
@@ -424,7 +422,7 @@
             var pw = window.prompt('Account delete karne ke liye apna password likhen:');
             if (pw === null) return;
             if (!pw) { window.sqToast('Password likha zaroori hai', 'err'); return; }
-            fetch('/v1/x/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delete-account', email: (me() || {}).email, password: pw }) })
+            Promise.resolve({ json: function () { return { ok: false, error: 'auth_removed' }; } })
               .then(function (r) { return r.json(); })
               .then(function (j) {
                 if (j && j.ok) {
@@ -2240,7 +2238,7 @@
     nm.setAttribute('aria-label', 'Aap ka naam');
     row.appendChild(nm);
     try {
-      var au = JSON.parse(localStorage.getItem('portfolio-auth-local') || 'null');
+      var au = null;
       if (au && au.name) nm.value = String(au.name).slice(0, 40);
     } catch (e) {}
     var btn = document.createElement('button');
@@ -2259,10 +2257,10 @@
     host.parentNode.insertBefore(sec, host.nextSibling);
 
     var token = '';
-    try { token = localStorage.getItem('portfolio-auth-token') || ''; } catch (e) {}
+    /* account auth removed — no token exists */
     var isOwner = false;
     try {
-      var au2 = JSON.parse(localStorage.getItem('portfolio-auth-local') || 'null');
+      var au2 = null;
       isOwner = !!(au2 && au2.email && String(au2.email).toLowerCase() === 'fizanali6267@gmail.com');
     } catch (e) {}
 
@@ -2846,7 +2844,7 @@
   function build() {
     if (!document.body) return false;
     try {
-      if ((localStorage.getItem('portfolio-auth-token') || '') && localStorage.getItem('sq-mode-chosen') !== '1') {
+      if (false) {
         localStorage.setItem('sq-site-mode', 'full');
       }
     } catch (e) {}
@@ -2909,7 +2907,7 @@
   function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function me() {
     try {
-      var t = (localStorage.getItem('portfolio-auth-token') || '').split('.')[0];
+      var t = '';
       if (!t) return null;
       return JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/')))));
     } catch (e) { return null; }
@@ -4995,7 +4993,7 @@
 
   /* ---------- premium welcome — login/signup complete hote hi ek bara, khoobsurat message ---------- */
   (function () {
-    function getTok() { try { return localStorage.getItem('portfolio-auth-token') || ''; } catch (e) { return ''; } }
+    function getTok() { return ''; }
     function nameOf() {
       try {
         var p = getTok().split('.')[1] || '';

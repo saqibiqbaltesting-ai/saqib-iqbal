@@ -1,7 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadAll, loadJSON, saveJSON } from "../routes/blob-store.js";
-import * as auth from "../routes/auth.js";
 import * as gate from "../routes/gate.js";
 import * as admin from "../routes/admin.js";
 import * as chat from "../routes/chat.js";
@@ -90,7 +89,6 @@ const GATE_ROUTES = new Set(["gate"]);
 // clobbering fresh data (e.g. a visitors POST wiping new guestbook entries).
 // Unknown/missing route falls back to a full persist (safe default).
 const ROUTE_FILES: Record<string, string[]> = {
-  auth: ["portfolio-users.json"],
   gate: [],
   contact: ["contact-msgs.json"],
   "gallery-lock": ["gallery-lock.json"],
@@ -110,7 +108,7 @@ const ROUTE_FILES: Record<string, string[]> = {
 };
 
 const routes: Record<string, { GET?: (req: Request) => Response | Promise<Response>; POST?: (req: Request) => Response | Promise<Response> }> = {
-  auth, gate, admin, chat, contact, "gallery-lock": galleryLock, guestbook,
+  gate, admin, chat, contact, "gallery-lock": galleryLock, guestbook,
   "photo-reactions": photoReactions, qa, quiz, ratings, visitors,
   "visitor-geo": visitorGeo, hearts, "user-shers": userShers,
   "sher-likes": sherLikes, diag,
@@ -132,8 +130,7 @@ async function handle(req: Request): Promise<Response> {
   // chat is read-only and high-frequency — never sync or persist around it
   const SYNC_SKIP = action === "me" || action === "logout" || name0 === "chat" || name0 === "gate";
   if (req.method === "POST" && !SYNC_SKIP) {
-    // stateless actions need no data — skip the sync so /me stays instant
-    // (the frontend boot aborts /me after 2.5s and shows the login gate)
+    // stateless actions need no data — skip the sync so they stay instant
     await syncFromBlob();
   }
   const callReq = bodyText !== null
@@ -145,16 +142,12 @@ async function handle(req: Request): Promise<Response> {
   const fn = req.method === "GET" ? route.GET : req.method === "POST" ? route.POST : undefined;
   if (!fn) return Response.json({ ok: false, error: "method not allowed" }, { status: 405 });
   const res = await fn(callReq);
-  // login/chat touch only the users file — persist just that (fast), skip read-only actions
+  // persist only the file the route writes (fast), skip read-only actions
   if (req.method === "POST") {
-    // login/signup/forgot/delete only touch the users file
-    const USERS_ONLY = new Set(["login", "signup", "forgot", "delete-account"]);
     if (name === "admin" && action === "save-settings") {
       await persistData(["site-settings.json"]);
     } else if (GATE_ROUTES.has(name)) {
       // stateless — nothing to persist
-    } else if (USERS_ONLY.has(action)) {
-      await persistData(["portfolio-users.json"]);
     } else if (!READ_ONLY_ACTIONS.has(action) && name !== "chat") {
       const files = ROUTE_FILES[name];
       if (files) { if (files.length) await persistData(files); }
