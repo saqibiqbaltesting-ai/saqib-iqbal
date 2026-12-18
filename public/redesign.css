@@ -832,3 +832,82 @@ html[data-style] input:focus{
 @media (prefers-reduced-motion:reduce){
   html[data-style] *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
+
+/* ------------------------------------------- LEGACY WIDGET CHROME RETINT */
+/* The floating utilities were painted with the old pink/gold palette.
+   Re-point them at the active style tokens so nothing looks out of place. */
+html[data-style]{--sq-accent:var(--rd-accent)}
+
+html[data-style] body #sq-dock-left-btn,
+html[data-style] body #sq-hub-btn{
+  background:linear-gradient(135deg,var(--rd-accent),var(--rd-accent2))!important;
+  color:#fff!important;
+  box-shadow:0 8px 24px color-mix(in srgb,var(--rd-accent) 42%,transparent)!important;
+}
+html[data-style] #sq-progress{
+  background:linear-gradient(90deg,var(--rd-accent),var(--rd-accent2))!important;
+}
+html[data-style] .sq-skill-bar i{
+  background:linear-gradient(90deg,var(--rd-accent),var(--rd-accent2))!important;
+}
+
+html[data-style] #sq-top-btn,
+html[data-style] #sq-bottom-btn,
+html[data-style] #sq-anim-toggle,
+html[data-style] #sq-dash-btn,
+html[data-style] #sq-refresh-btn,
+html[data-style] #sq-pk-clock,
+html[data-style] #sq-app-btn,
+html[data-style] #sq-mode-btn,
+html[data-style] #sq-badge-tray,
+html[data-style] #sq-fab,
+html[data-style] #sq-chat-btn,
+html[data-style] #sq-dock-btn,
+html[data-style] #sq-dots-btn,
+html[data-style] #sq-cursor-btn,
+html[data-style] #sq-magic-btn{
+  background:var(--rd-panel)!important;
+  border:1px solid var(--rd-line)!important;
+  color:var(--rd-ink)!important;
+  box-shadow:var(--rd-shadow)!important;
+}
+html[data-style] #sq-top-btn:hover,
+html[data-style] #sq-bottom-btn:hover,
+html[data-style] #sq-anim-toggle:hover,
+html[data-style] #sq-dash-btn:hover,
+html[data-style] #sq-refresh-btn:hover,
+html[data-style] #sq-app-btn:hover,
+html[data-style] #sq-badge-tray:hover,
+html[data-style] #sq-chat-btn:hover,
+html[data-style] #sq-dock-btn:hover,
+html[data-style] #sq-dots-btn:hover,
+html[data-style] #sq-magic-btn:hover{
+  border-color:var(--rd-accent)!important;
+  color:var(--rd-accent)!important;
+}
+
+html[data-style] #sq-cookie,
+html[data-style] .sq-toast,
+html[data-style] #sq-dots-card,
+html[data-style] #sq-dash-card{
+  background:var(--rd-panel)!important;
+  border-color:var(--rd-line)!important;
+  color:var(--rd-ink)!important;
+}
+html[data-style] #sq-cookie button,
+html[data-style] .sq-dash-btn,
+html[data-style] .sq-dash-tabs button.sq-cur{
+  background:var(--rd-accent)!important;
+  color:#fff!important;
+}
+html[data-style] #sq-dots-card h3,
+html[data-style] #sq-dash-card h3{color:var(--rd-accent)!important}
+
+/* glass buttons need a deeper gradient so white labels stay readable */
+html[data-style="glass"] .btn-primary{
+  background:linear-gradient(100deg,#4f6ee8,#8b5cf6);
+}
+html[data-style="glass"] .sq-style-seg button[aria-pressed="true"],
+html[data-style="glass"] .sq-style-opt[aria-pressed="true"]{
+  background:linear-gradient(100deg,#4f6ee8,#8b5cf6);
+}
