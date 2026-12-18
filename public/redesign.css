@@ -993,3 +993,13 @@ html[data-style] #sq-top-scrim{
 @media (max-width:520px){
   html[data-style] #sq-top-scrim{height:92px}
 }
+
+/* the scrim sits at z 10, which is exactly where .lang-toggle / .theme-toggle
+   live — lift the whole top-bar row above it */
+html[data-style] .lang-toggle,
+html[data-style] .theme-toggle,
+html[data-style] .font-toggle,
+html[data-style] .social-row,
+html[data-style] .sq-style-btn{
+  z-index:20!important;
+}
