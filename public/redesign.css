@@ -981,14 +981,15 @@ html[data-style] #sq-page-nav a.sq-ghost:hover{
 html[data-style] #sq-top-scrim{
   position:fixed;
   top:0;left:0;right:0;
-  height:70px;
+  height:104px;
   z-index:10;
   pointer-events:none;
   background:linear-gradient(180deg,
     var(--rd-bg) 0%,
-    color-mix(in srgb, var(--rd-bg) 88%, transparent) 46%,
+    var(--rd-bg) 54%,
+    color-mix(in srgb, var(--rd-bg) 74%, transparent) 76%,
     transparent 100%);
 }
 @media (max-width:520px){
-  html[data-style] #sq-top-scrim{height:62px}
+  html[data-style] #sq-top-scrim{height:92px}
 }
