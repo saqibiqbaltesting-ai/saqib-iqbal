@@ -100,3 +100,9 @@
 @media (prefers-reduced-motion:reduce){
   .sq-gate-emoji,.sq-gate-shake,.sq-gate-err{animation:none}
 }
+
+/* --- keep the gate above every floating widget, and stop background scroll --- */
+.gate-overlay{z-index:20000}
+html:has(.gate-overlay){overflow:hidden}
+/* let the card size to its content instead of stretching to the viewport */
+.sq-gate .gate-card.sq-gate-card{min-height:0}
