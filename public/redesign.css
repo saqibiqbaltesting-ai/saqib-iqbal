@@ -969,9 +969,10 @@ html[data-style] #sq-page-nav a.sq-ghost:hover{
    Reserve the extra room only while the cookie bar is really in the DOM; it
    removes itself the moment the visitor taps "Theek hai". */
 @media (max-width:620px){
-  html[data-style] body:has(#sq-cookie) #sq-page-nav.sq-nav-tail{
-    padding-bottom:212px!important;
-  }
+  /* one reservation for the whole document instead of per-section hacks: while
+     the cookie pill is on screen nothing at the very bottom can hide behind it */
+  html[data-style] body:has(#sq-cookie){padding-bottom:172px}
+  html[data-style] #sq-page-nav.sq-nav-tail{padding-bottom:24px!important}
 }
 
 /* Top bar scrim — the lang / theme / font / style buttons are individually
