@@ -29,6 +29,10 @@
         'box-shadow:0 12px 30px rgba(0,0,0,.45)!important;color:#e9e2d4!important;z-index:11000!important}',
         'html body #sq-cookie button{border-radius:999px!important;padding:7px 14px!important}',
         'html body #sq-cookie span{white-space:normal!important}',
+        'html body .btn-primary{background:linear-gradient(120deg,var(--v2-accent),var(--v2-accent-2))!important;',
+        'color:var(--v2-accent-ink)!important;border-color:transparent!important}',
+        'html body .btn-ghost{background:transparent!important;color:var(--v2-ink)!important;',
+        'border-color:var(--v2-line-2)!important}',
         '@media(min-width:641px){html body #sq-cookie{left:50%!important;right:auto!important;',
         'transform:translateX(-50%)!important;bottom:18px!important;',
         'max-width:calc(100vw - 32px)!important;width:auto!important}}'

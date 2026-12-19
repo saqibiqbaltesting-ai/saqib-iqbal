@@ -1218,3 +1218,11 @@ html body.v2-more .page { padding-top: 0 !important; }
   html body .lang-toggle { font-size: 10px !important; padding: 0 10px !important; }
   html body #sq-magic-btn { display: none !important; }
 }
+
+/* ---------- 20. Legacy accent follows the v2 theme ---------- */
+html[data-sq-theme="luxury"], html[data-sq-theme="minimal"], html[data-sq-theme="cyber"],
+html[data-sq-theme="creative"], html[data-sq-theme="emerald"], html[data-sq-theme="midnight"] {
+  --accent: var(--v2-accent);
+  --accent-deep: var(--v2-accent-2);
+  --gold: var(--v2-accent);
+}
