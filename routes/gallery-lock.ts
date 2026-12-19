@@ -10,7 +10,7 @@ const getPass = (): string => {
   try {
     return String(JSON.parse(readFileSync(FILE, "utf-8")).pass ?? "");
   } catch {
-    return "Love";
+    return "saqib786";
   }
 };
 

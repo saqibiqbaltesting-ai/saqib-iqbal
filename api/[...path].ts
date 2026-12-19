@@ -17,6 +17,7 @@ import * as userShers from "../routes/user-shers.js";
 import * as visitorGeo from "../routes/visitor-geo.js";
 import * as diag from "../routes/diag.js";
 import * as sherLikes from "../routes/sher-likes.js";
+import * as selfHeal from "../routes/self-heal.js";
 
 const DATA_ROOT = process.env.SAQIB_DATA_DIR || "/tmp/saqib-portfolio-data";
 const DATA_DIR = join(DATA_ROOT, "data");
@@ -103,6 +104,7 @@ const ROUTE_FILES: Record<string, string[]> = {
   "user-shers": ["user-shers.json"],
   "sher-likes": ["sher-likes.json"],
   diag: ["client-errors.json"],
+  "self-heal": ["self-heal.json"],
   // admin: only save-settings writes — and only site-settings.json
   admin: [],
 };
@@ -111,7 +113,7 @@ const routes: Record<string, { GET?: (req: Request) => Response | Promise<Respon
   gate, admin, chat, contact, "gallery-lock": galleryLock, guestbook,
   "photo-reactions": photoReactions, qa, quiz, ratings, visitors,
   "visitor-geo": visitorGeo, hearts, "user-shers": userShers,
-  "sher-likes": sherLikes, diag,
+  "sher-likes": sherLikes, diag, "self-heal": selfHeal,
 };
 
 async function handle(req: Request): Promise<Response> {
