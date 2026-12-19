@@ -13,30 +13,13 @@
      reference at the end of <body>: the sheet is cached, so it costs nothing
      and it lands after every inline block. */
   try {
-    var link = document.querySelector('link[href*="theme-v2.css"]');
+    var link = document.querySelector('link[href*="ui-2026.css"]');
     if (link && link.parentNode) link.parentNode.appendChild(link);
     var addTail = function () {
     if (!document.getElementById('v2-tail')) {
       var st = document.createElement('style');
       st.id = 'v2-tail';
-      st.textContent = [
-        'html body #sq-cookie{left:12px!important;right:12px!important;width:auto!important;',
-        'max-width:none!important;transform:none!important;white-space:normal!important;',
-        'display:flex!important;align-items:center;justify-content:space-between;gap:10px;',
-        'font-size:11.5px!important;line-height:1.35!important;padding:9px 12px!important;',
-        'bottom:84px!important;border-radius:999px!important;',
-        'background:rgba(18,18,24,.94)!important;border:1px solid rgba(255,255,255,.14)!important;',
-        'box-shadow:0 12px 30px rgba(0,0,0,.45)!important;color:#e9e2d4!important;z-index:11000!important}',
-        'html body #sq-cookie button{border-radius:999px!important;padding:7px 14px!important}',
-        'html body #sq-cookie span{white-space:normal!important}',
-        'html body .btn-primary{background:linear-gradient(120deg,var(--v2-accent),var(--v2-accent-2))!important;',
-        'color:var(--v2-accent-ink)!important;border-color:transparent!important}',
-        'html body .btn-ghost{background:transparent!important;color:var(--v2-ink)!important;',
-        'border-color:var(--v2-line-2)!important}',
-        '@media(min-width:641px){html body #sq-cookie{left:50%!important;right:auto!important;',
-        'transform:translateX(-50%)!important;bottom:18px!important;',
-        'max-width:calc(100vw - 32px)!important;width:auto!important}}'
-      ].join('');
+      st.textContent = ['html body #sq-cookie span{white-space:normal!important}'].join('');
       document.body.appendChild(st);
     }
     };

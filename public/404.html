@@ -4,20 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 — Page not found | Saqib Iqbal</title>
-<link rel="stylesheet" href="main.css">
+<link rel="icon" href="/favicon.png">
 <style>
-body{display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center}
-.sq404{padding:24px}
-.sq404 b{display:block;font-size:88px;background:linear-gradient(90deg,#e97b9c,#d9a94e);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sqFloat 2.4s ease-in-out infinite}
-@keyframes sqFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
-.sq404 a{display:inline-block;margin-top:18px;padding:11px 24px;border-radius:999px;background:#f0c96a;color:#1a0f26;font-weight:700;text-decoration:none}
-</style>
-</head>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#08090c;color:#f4f6fa;
+font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-align:center;line-height:1.6}
+.card{width:100%;max-width:560px;background:#0f1116;border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:40px 32px}
+.code{display:block;font-size:clamp(56px,13vw,96px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-bottom:14px}
+p{color:#a8b0bf;margin:0 0 24px}
+a.btn{display:inline-block;padding:12px 22px;border-radius:10px;background:#6d6df6;color:#fff;font-weight:500;text-decoration:none;transition:background .18s}
+a.btn:hover{background:#5b5bf5}
+h1{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:0 0 16px}
+ul{margin:0 0 22px;padding-left:20px;color:#c3c9d6}
+li{margin:10px 0}
+b{color:#f4f6fa}
+a{color:#8b8bf8}
+.doc{text-align:left}
+.doc .card{padding:36px}
+@media(max-width:520px){.card{padding:28px 22px}.code{font-size:64px}}
+</style></head>
 <body>
-<div class="sq404">
-<b>404</b>
+<div class="card">
+<b class="code">404</b>
 <p>Ye page nahi mila — shayad link purana hai.</p>
-<a href="/">Home par wapas jayen</a>
+<a class="btn" href="/">Home par wapas jayen</a>
 </div>
 </body>
 </html>

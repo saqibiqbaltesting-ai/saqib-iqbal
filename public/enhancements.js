@@ -108,13 +108,13 @@
       ck.id = 'sq-cookie';
       ck.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:11000;'
         + 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;'
-        + 'padding:9px 14px;border-radius:999px;background:rgba(18,18,24,.95);'
-        + 'border:1px solid rgba(255,255,255,.14);color:#e9e2d4;font-size:12px;line-height:1.4;'
+        + 'padding:10px 14px;border-radius:12px;background:var(--ui-surface,#14161d);'
+        + 'border:1px solid var(--ui-line,rgba(255,255,255,.09));color:var(--ui-ink-2,#b9c0cd);font-size:12.5px;line-height:1.4;'
         + 'white-space:normal;max-width:calc(100vw - 24px);margin-inline:auto;';
       /* the kit's inline <style> block wins on these unless they are important */
-      [['background', 'rgba(18,18,24,.95)'], ['border', '1px solid rgba(255,255,255,.14)'],
-       ['color', '#e9e2d4'], ['padding', '9px 14px'], ['border-radius', '999px'],
-       ['box-shadow', '0 12px 30px rgba(0,0,0,.45)']].forEach(function (kv) {
+      [['background', 'var(--ui-surface,#14161d)'], ['border', '1px solid var(--ui-line,rgba(255,255,255,.09))'],
+       ['color', 'var(--ui-ink-2,#b9c0cd)'], ['padding', '10px 14px'], ['border-radius', '12px'],
+       ['box-shadow', '0 12px 32px rgba(0,0,0,.34)']].forEach(function (kv) {
         ck.style.setProperty(kv[0], kv[1], 'important');
       });
       ck.innerHTML = '<span style="white-space:normal">&#127871; Ye website chhoti cookies use karti hai.</span>';
