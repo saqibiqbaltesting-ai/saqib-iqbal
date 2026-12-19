@@ -51,3 +51,26 @@ must be restyled by id/class, never by markup edit.
 Error and legal pages (`404`, `500`, `offline`, `privacy`, `terms`, `secret`)
 are standalone HTML with inline CSS — they do not load the main sheets, so
 copy the palette into them when the identity changes.
+
+## Spacing model (vertical rhythm)
+The shell layers three paddings above the hero: `.page` top padding, the hero's
+own `padding-top`, and `.hero-top`'s `padding-top`. `redesign.css` sets
+`html[data-style] body .hero { padding-top: clamp(64px,18vw,96px) !important }`
+(0,1,3 specificity), so an override needs the same `html[data-style] body .hero`
+selector — `html body .hero` is not enough and the extra ~70px reappears on
+phones. Current values: `.page` 72px desktop / 68px tablet / 64px phone, hero
+8px, `.hero-top` 0.
+
+Other fixed points: `.section` `clamp(34px,4vw,50px)`, `.me-lines p` 9px,
+`.footer-note` `margin-top:36px`, `#sq-dps-cards` full width (the kit pins it to
+a centred 640px box).
+
+Below 1024px `theme-v2.css` puts `.v2-portrait { grid-row: span 2 }` and
+`.v2-mini { grid-column: 2 }` on the profile card; those create a phantom second
+column when the card stacks. Reset both in the `max-width: 900px` block.
+
+Layout audit trick (no test suite): build a throwaway `public/_probe.html` that
+iframes the page at a fixed width, then read geometry back through
+`localStorage` and `browser_get_storage`. Widths in an iframe differ from the
+real window, so measure at the width you actually care about. Delete the probe
+before committing.

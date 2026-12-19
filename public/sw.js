@@ -3,7 +3,7 @@ self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== 'sq-pwa-v3'; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== 'sq-pwa-v4'; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -14,7 +14,7 @@ self.addEventListener('fetch', function (e) {
     fetch(e.request).then(function (res) {
       var copy = res.clone();
       if (res && res.ok) {
-        caches.open('sq-pwa-v3').then(function (c) { c.put(e.request, copy); }).catch(function () {});
+        caches.open('sq-pwa-v4').then(function (c) { c.put(e.request, copy); }).catch(function () {});
       }
       return res;
     }).catch(function () {

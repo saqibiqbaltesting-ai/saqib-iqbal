@@ -2717,15 +2717,12 @@
     weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
            (navigator.deviceMemory && navigator.deviceMemory <= 4);
   } catch (e) {}
-  /* sab devices: screen se bahar sections render na hon — lambe page par bari bachat */
-  var universal = document.createElement('style');
-  universal.textContent = 'section,.section{content-visibility:auto;contain-intrinsic-size:auto 600px}';
-  document.head.appendChild(universal);
+  /* content-visibility:auto yahan hata diya — offscreen sections 600px reserve karte the,
+     is se chhoti sections ke aage bara khali gap aur scroll par layout jump banta tha */
   if (!weak) return;
   var st = document.createElement('style');
   st.textContent = [
     'body.sq-lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
-    'body.sq-lite section, body.sq-lite .section{content-visibility:auto;contain-intrinsic-size:auto 600px}',
     'body.sq-lite *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.1s!important}',
     'body.sq-lite .sq-heart-float{animation-duration:1s!important}',
     'body.sq-lite .sq-hearts-btn.sq-pop{animation-duration:.3s!important}'
