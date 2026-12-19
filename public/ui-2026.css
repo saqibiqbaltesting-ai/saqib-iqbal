@@ -891,6 +891,32 @@ html body .footer-note {
 
 /* ------------------------------------------- 9b. kit widgets (injected markup) */
 
+/* Roz ka Sher: theme-v2 flattens the accent card to a plain surface, which left
+   white text on white in light mode. */
+html body .sq-daily-card {
+  background: linear-gradient(135deg, var(--ui-accent), var(--ui-accent-2)) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+html body .sq-daily-card .sq-daily-text,
+html body .sq-daily-card span { color: #fff !important; }
+/* the kit sets Georgia here, which has no Urdu glyphs — several words rendered
+   as tofu boxes */
+html body .sq-daily-text {
+  font-family: var(--sq-sher-font, 'Noto Nastaliq Urdu', serif) !important;
+  line-height: 2.1 !important;
+}
+
+/* Tech-stack names carry per-language colours inline; the pale ones (yellow,
+   light grey) vanish on the light surface. */
+html.theme-light body .sq-stack-item { color: var(--ui-ink) !important; }
+
+/* Compare button: dark ink text on a dark accent */
+html body .sq-pj-tools button {
+  background: var(--ui-accent) !important;
+  color: #fff !important;
+}
+
 /* The DP tiles were pinned to a 640px centred box, leaving ~200px of dead
    space on each side of a full-width section header. */
 html body #sq-dps-cards {
@@ -1059,7 +1085,16 @@ html body #sq-pk-clock {
 
 /* clear the fixed top bar, nothing more */
 html body .page { padding-top: 72px !important; }
-html body.v2-more .page { padding-top: 0 !important; }
+html body.v2-more .page { padding-top: 0 !important; padding-bottom: 32px !important; }
+
+/* page tail: redesign reserves 96px under the last pill for the cookie bar even
+   after it is dismissed */
+html[data-style] body #sq-page-nav.sq-nav-tail {
+  margin: 0 !important;
+  padding: 12px 18px 32px !important;
+}
+html body.v2-more #sq-status { padding-bottom: 20px !important; }
+html[data-style] body:has(#sq-cookie) #sq-page-nav.sq-nav-tail { padding-bottom: 96px !important; }
 
 /* ------------------------------------------------------------------ 13. responsive */
 

@@ -74,3 +74,18 @@ iframes the page at a fixed width, then read geometry back through
 `localStorage` and `browser_get_storage`. Widths in an iframe differ from the
 real window, so measure at the width you actually care about. Delete the probe
 before committing.
+
+## Light theme text visibility
+`theme-v2.css` flattens `.sq-daily-card` (and friends) to `var(--v2-surface)` with
+`!important`, which turned the Roz-ka-Sher card into white text on a white surface
+in light mode. ui-2026.css re-paints it with the accent gradient. Two related traps:
+- the kit writes per-language colours as **inline** `style="color:#f0db4f"` on
+  `.sq-stack-item`; only a stylesheet `!important` rule beats inline styles.
+- `.sq-daily-text` inherited `font-family: Georgia` which has no Urdu glyphs, so
+  words rendered as tofu boxes. Use `var(--sq-sher-font, 'Noto Nastaliq Urdu')`.
+
+## Page tail (/more)
+`redesign.css` reserves `padding-bottom: 96px` on `#sq-page-nav.sq-nav-tail` for the
+cookie bar. Override with `html[data-style] body #sq-page-nav.sq-nav-tail` (higher
+specificity than `html[data-style] #sq-page-nav.sq-nav-tail`) and re-apply the 96px
+only while `#sq-cookie` is still in the DOM via `:has()`.

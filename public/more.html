@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="gate.css?v=2">
 <link rel="stylesheet" href="redesign.css?v=5">
 <link rel="stylesheet" href="theme-v2.css?v=3">
-<link rel="stylesheet" href="ui-2026.css?v=16" data-ui="2026">
+<link rel="stylesheet" href="ui-2026.css?v=21" data-ui="2026">
   <style>html{background:var(--bg,#070509)}body{background:var(--bg,#070509)}
 /* Kit: top bar — 5 items (3 socials + lang + theme) on one straight line; VIP label lower */
 .social-row{position:fixed!important;align-items:center!important;top:calc(max(12px,env(safe-area-inset-top)) + 4px)!important;inset-inline-start:152px!important;inset-inline-end:auto!important;left:152px!important;right:auto!important;gap:5px!important;z-index:100}
@@ -86,6 +86,6 @@ body.sq-dock-open #sq-dock-btn{transform:rotate(45deg)}
 <script>(function(){var bb=null;function mkBottom(){if(bb)return;bb=document.createElement("button");bb.id="sq-bottom-btn";bb.type="button";bb.title="Bottom";bb.setAttribute("aria-label","Scroll to bottom");bb.textContent="\u2193";bb.addEventListener("click",function(){try{window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"})}catch(e){window.scrollTo(0,999999)}});document.body.appendChild(bb);var tick=function(){try{var h=document.documentElement,mx=h.scrollHeight-h.clientHeight;bb.classList.toggle("sq-on",h.scrollTop<400&&mx>800)}catch(e){}};window.addEventListener("scroll",tick,{passive:true});tick()};;function mk(){mkBottom();try{if("serviceWorker" in navigator){var regSW=function(){navigator.serviceWorker.register("/sw.js").catch(function(){})};"complete"===document.readyState?regSW():window.addEventListener("load",regSW)}}catch(e){}if(document.getElementById("sq-dock-btn"))return;var b=document.createElement("button");b.id="sq-dock-btn";b.type="button";b.setAttribute("aria-label","Menu");b.textContent="+";b.addEventListener("click",function(){document.body.classList.toggle("sq-dock-open")});(document.body||document.documentElement).appendChild(b)}if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk)})();</script>
 <script src="redesign.js?v=3" defer></script>
 <script src="theme-v2.js?v=2" defer></script>
-<script>(function(){function pin(){try{var l=document.createElement("link");l.rel="stylesheet";l.href="ui-2026.css?v=16";l.setAttribute("data-ui","2026");document.body.appendChild(l)}catch(e){}}if(document.body)pin();else document.addEventListener("DOMContentLoaded",pin);window.addEventListener("load",pin)})();</script>
+<script>(function(){function pin(){try{var l=document.createElement("link");l.rel="stylesheet";l.href="ui-2026.css?v=21";l.setAttribute("data-ui","2026");document.body.appendChild(l)}catch(e){}}if(document.body)pin();else document.addEventListener("DOMContentLoaded",pin);window.addEventListener("load",pin)})();</script>
 </body>
 </html>
